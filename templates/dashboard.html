@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shopping Churn Dashboard — ChurnGuard AI</title>
+  <meta name="description" content="Analytics dashboard for shopping customer churn insights, model performance metrics, and dataset trends."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ChurnGuard <span class="logo-ai">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/dashboard" class="nav-link active">Dashboard</a>
+        <a href="/about" class="nav-link">About</a>
+      </div>
+      <a href="/predict" class="btn btn-primary nav-cta">Predict →</a>
+    </div>
+  </nav>
+
+  <div class="dashboard-page">
+    <div class="dashboard-header">
+      <div>
+        <h1>Shopping Churn <span class="gradient-text">Dashboard</span></h1>
+        <p>Real-time insights into shopper churn patterns and model performance</p>
+      </div>
+      <div class="dashboard-actions">
+        <div class="live-indicator">
+          <span class="live-dot"></span> Live Data
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="loadDashboard()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-blue">👥</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Total Shoppers</p>
+          <p class="kpi-value" id="kpi-total">—</p>
+        </div>
+        <div class="kpi-trend kpi-neutral">Dataset</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-red">📉</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Churned</p>
+          <p class="kpi-value" id="kpi-churned">—</p>
+        </div>
+        <div class="kpi-trend kpi-bad" id="kpi-churn-rate">—%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-green">✅</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Retained</p>
+          <p class="kpi-value" id="kpi-retained">—</p>
+        </div>
+        <div class="kpi-trend kpi-good" id="kpi-retain-rate">—%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-purple">⏱</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Avg Tenure</p>
+          <p class="kpi-value" id="kpi-tenure">—</p>
+        </div>
+        <div class="kpi-trend kpi-neutral">months</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-yellow">💰</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Avg Monthly</p>
+          <p class="kpi-value" id="kpi-monthly">—</p>
+        </div>
+        <div class="kpi-trend kpi-neutral">per customer</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-orange">🏆</div>
+        <div class="kpi-info">
+          <p class="kpi-label">Best Model F1</p>
+          <p class="kpi-value" id="kpi-f1">—</p>
+        </div>
+        <div class="kpi-trend kpi-good" id="kpi-model-name">—</div>
+      </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-grid">
+      <div class="chart-card chart-medium">
+        <div class="chart-header">
+          <h3>Churn Distribution</h3>
+          <span class="chart-tag">Dataset</span>
+        </div>
+        <canvas id="churnPieChart" height="250"></canvas>
+      </div>
+      <div class="chart-card chart-large">
+        <div class="chart-header">
+          <h3>Model Performance Comparison</h3>
+          <span class="chart-tag">All Models</span>
+        </div>
+        <canvas id="modelBarChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <!-- Charts Row 2 -->
+    <div class="charts-grid">
+      <div class="chart-card chart-medium">
+        <div class="chart-header">
+          <h3>Category Insight 1</h3>
+          <span class="chart-tag">Segmentation</span>
+        </div>
+        <canvas id="contractChart" height="250"></canvas>
+      </div>
+      <div class="chart-card chart-medium">
+        <div class="chart-header">
+          <h3>Category Insight 2</h3>
+          <span class="chart-tag">Segmentation</span>
+        </div>
+        <canvas id="internetChart" height="250"></canvas>
+      </div>
+    </div>
+
+    <!-- Charts Row 3 -->
+    <div class="charts-grid">
+      <div class="chart-card chart-large">
+        <div class="chart-header">
+          <h3>Category Distribution 1</h3>
+          <span class="chart-tag">Billing</span>
+        </div>
+        <canvas id="paymentChart" height="230"></canvas>
+      </div>
+      <div class="chart-card chart-medium">
+        <div class="chart-header">
+          <h3>Category Distribution 2</h3>
+          <span class="chart-tag">Demographics</span>
+        </div>
+        <canvas id="genderChart" height="230"></canvas>
+      </div>
+    </div>
+
+    <!-- Model Metrics Table -->
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <h3>Detailed Model Metrics</h3>
+        <span class="chart-tag">Performance</span>
+      </div>
+      <div id="dash-metrics-table" class="table-wrap">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading...</p></div>
+      </div>
+    </div>
+
+    <!-- Churn Risk Insight Cards -->
+    <div class="chart-card full-width">
+      <div class="chart-header">
+        <h3>Churn Risk by Segment</h3>
+        <span class="chart-tag">Insights</span>
+      </div>
+      <div class="insight-grid" id="insight-grid">
+        <div class="loading-spinner"><div class="spinner"></div><p>Loading...</p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

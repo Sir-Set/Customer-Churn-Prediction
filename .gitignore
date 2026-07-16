@@ -1,0 +1,23 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ML model files (large, don't upload)
+*.pkl
+*.model
+
+# Dataset files (usually large)
+*.csv
+*.xlsx
+*.xls
+data/raw/
+
+# Environment variables
+.env

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Logistic Regression",
+    "accuracy": 0.894,
+    "precision": 0.9276,
+    "recall": 0.8819,
+    "f1": 0.9042,
+    "roc_auc": 0.959
+  },
+  {
+    "name": "Random Forest",
+    "accuracy": 0.9903,
+    "precision": 0.9999,
+    "recall": 0.983,
+    "f1": 0.9914,
+    "roc_auc": 0.9999
+  },
+  {
+    "name": "Gradient Boosting",
+    "accuracy": 0.9968,
+    "precision": 0.9999,
+    "recall": 0.9944,
+    "f1": 0.9971,
+    "roc_auc": 0.9997
+  },
+  {
+    "name": "XGBoost",
+    "accuracy": 0.9996,
+    "precision": 1.0,
+    "recall": 0.9993,
+    "f1": 0.9997,
+    "roc_auc": 1.0
+  }
+]

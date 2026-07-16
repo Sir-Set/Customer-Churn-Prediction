@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Predict Churn — ChurnGuard AI</title>
+  <meta name="description" content="Predict customer churn probability using our advanced ML model. Enter customer details and get instant results."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ChurnGuard <span class="logo-ai">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/predict" class="nav-link active">Predict</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link">About</a>
+      </div>
+      <a href="/dashboard" class="btn btn-primary nav-cta">Dashboard →</a>
+    </div>
+  </nav>
+
+  <div class="predict-page">
+    <!-- Tab Navigation -->
+    <div class="predict-tabs">
+      <button class="tab-btn active" data-tab="single">Single Prediction</button>
+      <button class="tab-btn" data-tab="batch">Batch Prediction</button>
+    </div>
+
+    <!-- Single Prediction Tab -->
+    <div class="tab-content active" id="single-tab">
+      <!-- Left: Form -->
+      <div class="predict-form-panel">
+      <div class="predict-header">
+        <h1>Shopping Churn <span class="gradient-text">Predictor</span></h1>
+        <p>Fill shopper behavior details to get an instant churn risk assessment powered by ML.</p>
+      </div>
+
+      <form id="predict-form" class="predict-form" novalidate>
+
+        <!-- Section: Shopper Profile -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="section-icon">👤</span>
+            Shopper Profile
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="Gender">Gender</label>
+              <select id="Gender" name="Gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="Age">Age</label>
+              <input type="number" id="Age" name="Age" min="16" max="100" step="1" placeholder="e.g. 34" required/>
+            </div>
+            <div class="form-group">
+              <label for="Tenure">Tenure (months)</label>
+              <input type="number" id="Tenure" name="Tenure" min="0" step="1" placeholder="e.g. 18" required/>
+            </div>
+            <div class="form-group">
+              <label for="Subscription Type">Subscription Type</label>
+              <select id="Subscription Type" name="Subscription Type" required>
+                <option value="">Select Type</option>
+                <option value="Basic">Basic</option>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section: Behavior & Spend -->
+        <div class="form-section">
+          <div class="form-section-title">
+            <span class="section-icon">🛒</span>
+            Behavior & Spend
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="Usage Frequency">Usage Frequency</label>
+              <input type="number" id="Usage Frequency" name="Usage Frequency" min="0" step="1" placeholder="e.g. 12" required/>
+            </div>
+            <div class="form-group">
+              <label for="Support Calls">Support Calls</label>
+              <input type="number" id="Support Calls" name="Support Calls" min="0" step="1" placeholder="e.g. 2" required/>
+            </div>
+            <div class="form-group">
+              <label for="Payment Delay">Payment Delay (days)</label>
+              <input type="number" id="Payment Delay" name="Payment Delay" min="0" step="1" placeholder="e.g. 4" required/>
+            </div>
+            <div class="form-group">
+              <label for="Contract Length">Contract Length (months)</label>
+              <input type="number" id="Contract Length" name="Contract Length" min="0" step="1" placeholder="e.g. 12" required/>
+            </div>
+            <div class="form-group">
+              <label for="Total Spend">Total Spend ($)</label>
+              <input type="number" id="Total Spend" name="Total Spend" min="0" step="0.01" placeholder="e.g. 1450.50" required/>
+            </div>
+            <div class="form-group">
+              <label for="Last Interaction">Last Interaction (days ago)</label>
+              <input type="number" id="Last Interaction" name="Last Interaction" min="0" step="1" placeholder="e.g. 9" required/>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn btn-ghost" id="btn-fill-demo">Load Demo Data</button>
+          <button type="button" class="btn btn-ghost" id="btn-reset">Reset</button>
+          <button type="submit" class="btn btn-primary btn-large" id="btn-predict">
+            <span id="btn-text">Predict Churn</span>
+            <div class="btn-spinner hidden" id="btn-spinner"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right: Result Panel -->
+    <div class="predict-result-panel" id="result-panel">
+      <div class="result-placeholder" id="result-placeholder">
+        <div class="placeholder-icon">🎯</div>
+        <h3>Awaiting Prediction</h3>
+        <p>Fill in the customer details on the left and click <strong>"Predict Churn"</strong> to see results here.</p>
+        <div class="placeholder-tips">
+          <div class="tip">💡 Use "Load Demo Data" to see a sample prediction instantly</div>
+        </div>
+      </div>
+
+      <div class="result-content hidden" id="result-content">
+        <!-- Gauge -->
+        <div class="gauge-container">
+          <svg class="gauge-svg" viewBox="0 0 200 120" id="gauge-svg">
+            <!-- Background arc -->
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+            <!-- Colored arc -->
+            <path id="gauge-arc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#22c55e" stroke-width="18" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251"/>
+            <!-- Needle -->
+            <line id="gauge-needle" x1="100" y1="100" x2="100" y2="30" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="100" cy="100" r="5" fill="white"/>
+          </svg>
+          <div class="gauge-label">
+            <span class="gauge-pct" id="gauge-pct">0%</span>
+            <span class="gauge-sub">Churn Probability</span>
+          </div>
+        </div>
+
+        <!-- Risk Badge -->
+        <div class="risk-badge" id="risk-badge">
+          <span class="risk-icon" id="risk-icon">🟢</span>
+          <div>
+            <p class="risk-label" id="risk-label">Low Risk</p>
+            <p class="risk-desc" id="risk-desc">Customer likely to stay</p>
+          </div>
+        </div>
+
+        <!-- Probability bars -->
+        <div class="prob-bars">
+          <div class="prob-bar-item">
+            <div class="prob-bar-header">
+              <span>🟢 Will Stay</span>
+              <span id="prob-stay">—%</span>
+            </div>
+            <div class="prob-track">
+              <div class="prob-fill prob-fill-green" id="bar-stay"></div>
+            </div>
+          </div>
+          <div class="prob-bar-item">
+            <div class="prob-bar-header">
+              <span>🔴 Will Churn</span>
+              <span id="prob-churn">—%</span>
+            </div>
+            <div class="prob-track">
+              <div class="prob-fill prob-fill-red" id="bar-churn"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top Factors -->
+        <div class="factors-section" id="factors-section">
+          <h4>Top Contributing Factors</h4>
+          <div id="factors-list"></div>
+        </div>
+
+        <!-- Recommendation -->
+        <div class="recommendation" id="recommendation">
+          <h4>💡 Recommendation</h4>
+          <p id="rec-text">—</p>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" id="btn-new-pred" onclick="resetResult()">← New Prediction</button>
+      </div>
+    </div>
+
+    <!-- Batch Prediction Tab -->
+    <div class="tab-content" id="batch-tab">
+      <div class="batch-panel">
+        <div class="batch-header">
+          <h2>Batch Churn Prediction</h2>
+          <p>Upload a CSV file with customer data to get churn predictions for multiple customers at once.</p>
+        </div>
+
+        <div class="batch-upload">
+          <div class="upload-area" id="upload-area">
+            <div class="upload-icon">📁</div>
+            <p>Drag & drop your CSV file here or <label for="file-input" class="upload-link">browse</label></p>
+            <input type="file" id="file-input" accept=".csv" hidden/>
+          </div>
+          <button class="btn btn-primary" id="btn-batch-predict" disabled>Process Batch</button>
+        </div>
+
+        <div class="batch-results hidden" id="batch-results">
+          <div class="batch-summary">
+            <h3>Batch Results</h3>
+            <div class="summary-stats">
+              <div class="stat-item">
+                <span class="stat-label">Total Customers:</span>
+                <span class="stat-value" id="batch-total">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">High Risk:</span>
+                <span class="stat-value" id="batch-high">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Medium Risk:</span>
+                <span class="stat-value" id="batch-medium">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Low Risk:</span>
+                <span class="stat-value" id="batch-low">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="batch-table-container">
+            <table class="batch-table" id="batch-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Churn Prob</th>
+                  <th>Risk</th>
+                  <th>Prediction</th>
+                </tr>
+              </thead>
+              <tbody id="batch-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="batch-actions">
+            <button class="btn btn-ghost" id="btn-export-csv">Export as CSV</button>
+            <button class="btn btn-ghost" id="btn-new-batch" onclick="resetBatch()">New Batch</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+</body>
+</html>

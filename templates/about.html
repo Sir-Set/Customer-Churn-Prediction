@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — ChurnGuard AI</title>
+  <meta name="description" content="Learn about the technology, ML models, and team behind ChurnGuard AI customer churn prediction platform."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+</head>
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ChurnGuard <span class="logo-ai">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link active">About</a>
+      </div>
+      <a href="/predict" class="btn btn-primary nav-cta">Try Now →</a>
+    </div>
+  </nav>
+
+  <div class="about-page">
+    <!-- Hero -->
+    <div class="about-hero">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <p class="section-tag">About This Project</p>
+      <h1>Built with <span class="gradient-text">Modern ML</span></h1>
+      <p class="about-subtitle">
+        ChurnGuard AI is an end-term evaluation project demonstrating a full-stack
+        machine learning application for Shopping Customer Churn Prediction.
+      </p>
+    </div>
+
+    <div class="about-content">
+
+      <!-- Tech Stack -->
+      <div class="about-section">
+        <h2 class="about-section-title">🛠️ Technology Stack</h2>
+        <div class="tech-grid">
+          <div class="tech-card">
+            <div class="tech-icon">🐍</div>
+            <h4>Python 3.11</h4>
+            <p>Core ML logic, data processing, and API development</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🌶️</div>
+            <h4>Flask 3.0</h4>
+            <p>Lightweight REST API framework with CORS support</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🤖</div>
+            <h4>scikit-learn</h4>
+            <p>Preprocessing, Logistic Regression, Random Forest, Gradient Boosting</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">⚡</div>
+            <h4>XGBoost</h4>
+            <p>Extreme Gradient Boosting for highest performance</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">📊</div>
+            <h4>pandas + NumPy</h4>
+            <p>Data manipulation, feature engineering, and numerical computation</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">⚖️</div>
+            <h4>imbalanced-learn</h4>
+            <p>SMOTE oversampling to handle class imbalance in churn data</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">🎨</div>
+            <h4>HTML5 / CSS3</h4>
+            <p>Semantic markup with custom CSS design system and animations</p>
+          </div>
+          <div class="tech-card">
+            <div class="tech-icon">📈</div>
+            <h4>Chart.js</h4>
+            <p>Interactive dashboard charts and data visualizations</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ML Pipeline -->
+      <div class="about-section">
+        <h2 class="about-section-title">🧠 ML Pipeline</h2>
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <div class="ps-num">1</div>
+            <div class="ps-content">
+              <h4>Dataset Loading (Kaggle Shopping Churn)</h4>
+              <p>Uses a Kaggle shopping churn dataset with customer profile, engagement, payment behavior, and spend signals.</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="ps-num">2</div>
+            <div class="ps-content">
+              <h4>Preprocessing & Feature Engineering</h4>
+              <p>Label encoding for binary categoricals, one-hot encoding for multi-class features, StandardScaler normalization, and SMOTE oversampling to balance churned vs retained classes.</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="ps-num">3</div>
+            <div class="ps-content">
+              <h4>Model Training & Selection</h4>
+              <p>Four models trained: Logistic Regression, Random Forest (200 estimators), Gradient Boosting (200 estimators, lr=0.05), and XGBoost (200 estimators). Best model selected by F1 Score on held-out test set.</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="ps-num">4</div>
+            <div class="ps-content">
+              <h4>Evaluation Metrics</h4>
+              <p>Models evaluated on Accuracy, Precision, Recall, F1 Score, and ROC-AUC. Confusion matrix and model comparison charts generated automatically.</p>
+            </div>
+          </div>
+          <div class="pipeline-step">
+            <div class="ps-num">5</div>
+            <div class="ps-content">
+              <h4>Deployment via Flask REST API</h4>
+              <p>Model artifacts (pkl files) loaded at startup. REST endpoints for single prediction, batch scoring, metrics retrieval, and dataset statistics.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Reference -->
+      <div class="about-section">
+        <h2 class="about-section-title">🔌 API Reference</h2>
+        <div class="api-table-wrap">
+          <table class="api-table">
+            <thead>
+              <tr>
+                <th>Endpoint</th>
+                <th>Method</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>/api/predict</code></td>
+                <td><span class="method-badge method-post">POST</span></td>
+                <td>Single customer churn prediction with probability and risk level</td>
+              </tr>
+              <tr>
+                <td><code>/api/batch-predict</code></td>
+                <td><span class="method-badge method-post">POST</span></td>
+                <td>Batch prediction for multiple customers at once</td>
+              </tr>
+              <tr>
+                <td><code>/api/metrics</code></td>
+                <td><span class="method-badge method-get">GET</span></td>
+                <td>Returns accuracy, precision, recall, F1, ROC-AUC for all trained models</td>
+              </tr>
+              <tr>
+                <td><code>/api/dataset-stats</code></td>
+                <td><span class="method-badge method-get">GET</span></td>
+                <td>Dataset statistics: churn rate, averages, distributions</td>
+              </tr>
+              <tr>
+                <td><code>/api/health</code></td>
+                <td><span class="method-badge method-get">GET</span></td>
+                <td>Health check with model loaded status and type</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Features used -->
+      <div class="about-section">
+        <h2 class="about-section-title">📋 Feature Glossary</h2>
+        <div class="feature-glossary">
+          <div class="glossary-item"><strong>Age</strong> — Customer age bracket used for behavioral segmentation.</div>
+          <div class="glossary-item"><strong>Tenure</strong> — Number of months customer has stayed active.</div>
+          <div class="glossary-item"><strong>Usage Frequency</strong> — How often the customer engages with the store/service.</div>
+          <div class="glossary-item"><strong>Support Calls</strong> — Support interactions that may indicate friction.</div>
+          <div class="glossary-item"><strong>Payment Delay</strong> — Delayed payment behavior in days.</div>
+          <div class="glossary-item"><strong>Subscription Type</strong> — Plan level (Basic/Standard/Premium).</div>
+          <div class="glossary-item"><strong>Contract Length</strong> — Subscription commitment length in months.</div>
+          <div class="glossary-item"><strong>Total Spend</strong> — Aggregate customer spend to date.</div>
+          <div class="glossary-item"><strong>Last Interaction</strong> — Days since customer last interacted.</div>
+          <div class="glossary-item"><strong>Churn</strong> — Target label (1 = churned, 0 = retained).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 ChurnGuard AI · End-Term Evaluation Project · HTML + CSS + JS + Python + Flask + scikit-learn + XGBoost</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

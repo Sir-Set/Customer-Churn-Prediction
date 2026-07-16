@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChurnGuard AI — Shopping Customer Churn Platform</title>
+  <meta name="description"
+    content="Predict shopping customer churn with machine learning and take timely retention actions for at-risk buyers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+  <!-- ── Navbar ── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-logo">
+        <div class="logo-icon">⚡</div>
+        <span>ChurnGuard <span class="logo-ai">AI</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link active">Home</a>
+        <a href="/predict" class="nav-link">Predict</a>
+        <a href="/dashboard" class="nav-link">Dashboard</a>
+        <a href="/about" class="nav-link">About</a>
+      </div>
+      <a href="/predict" class="btn btn-primary nav-cta">Try Now →</a>
+    </div>
+  </nav>
+
+  <!-- ── Hero ── -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="bg-orb orb-1"></div>
+      <div class="bg-orb orb-2"></div>
+      <div class="bg-orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        ML-Powered Shopping Intelligence
+      </div>
+      <h1 class="hero-title">
+        Predict Churn <br />
+        <span class="gradient-text">Before It Happens</span>
+      </h1>
+      <p class="hero-subtitle">
+        Understand purchase behavior, identify high-risk shoppers, and trigger retention actions before they churn.
+        Built for practical, explainable decision-making.
+      </p>
+      <div class="hero-actions">
+        <a href="/predict" class="btn btn-primary btn-large">
+          <span>Start Predicting</span>
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
+        <a href="/dashboard" class="btn btn-ghost btn-large">View Dashboard</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-val" id="stat-accuracy">—</span>
+          <span class="stat-label">Model Accuracy</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="stat-customers">5,000+</span>
+          <span class="stat-label">Training Samples</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="stat-features">20+</span>
+          <span class="stat-label">Features Analyzed</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-val" id="stat-models">4</span>
+          <span class="stat-label">Models Compared</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-card card-1">
+        <div class="card-icon card-icon-green">✓</div>
+        <div>
+          <p class="card-title">Shopper Retained</p>
+          <p class="card-sub">Risk: Low — 12%</p>
+        </div>
+      </div>
+      <div class="floating-card card-2">
+        <div class="card-icon card-icon-red">⚠</div>
+        <div>
+          <p class="card-title">At-Risk Shopper</p>
+          <p class="card-sub">Probability: 84%</p>
+        </div>
+      </div>
+      <div class="floating-card card-3">
+        <div class="card-icon card-icon-blue">📊</div>
+        <div>
+          <p class="card-title">AUC-ROC Score</p>
+          <p class="card-sub">0.91 Excellent</p>
+        </div>
+      </div>
+      <div class="center-orb">
+        <div class="orb-ring ring-1"></div>
+        <div class="orb-ring ring-2"></div>
+        <div class="orb-ring ring-3"></div>
+        <div class="orb-core">AI</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── How It Works ── -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Process</p>
+        <h2 class="section-title">How ChurnGuard Works</h2>
+        <p class="section-desc">Our ML pipeline processes customer data through multiple stages to deliver accurate
+          predictions</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">📋</div>
+          <h3>Input Customer Data</h3>
+          <p>Use customer profile and purchase behavior fields from your shopping dataset to predict churn probability.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚙️</div>
+          <h3>Feature Engineering</h3>
+          <p>Data is preprocessed, encoded, and scaled. SMOTE handles class imbalance for unbiased predictions.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">🧠</div>
+          <h3>ML Model Inference</h3>
+          <p>The model scores each shopper and returns churn probability with confidence-focused metrics.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">🎯</div>
+          <h3>Actionable Insights</h3>
+          <p>Get risk score, probability breakdown, and top contributing factors to take targeted retention actions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features ── -->
+  <section class="section section-dark" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Capabilities</p>
+        <h2 class="section-title">Everything You Need</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-large">
+          <div class="feature-icon">🤖</div>
+          <h3>Multi-Model Comparison</h3>
+          <p>Automatically trains Logistic Regression, Random Forest, Gradient Boosting, and XGBoost — selects best
+            performer by F1 score.</p>
+          <div class="feature-tag">4 Algorithms</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚖️</div>
+          <h3>SMOTE Balancing</h3>
+          <p>Handles class imbalance using Synthetic Minority Oversampling for unbiased results.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Live Dashboard</h3>
+          <p>Real-time charts, model metrics, and dataset statistics in a beautiful analytics dashboard.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3>Feature Importance</h3>
+          <p>Understand which factors drive churn the most with visual importance rankings.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant Predictions</h3>
+          <p>Sub-second REST API responses for real-time single and batch customer scoring.</p>
+        </div>
+        <div class="feature-card feature-large">
+          <div class="feature-icon">📦</div>
+          <h3>Batch Processing</h3>
+          <p>Score multiple customers at once with our batch prediction API. Get risk labels and probabilities for
+            entire customer segments.</p>
+          <div class="feature-tag">REST API</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Models ── -->
+  <section class="section" id="models">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag">Model Performance</p>
+        <h2 class="section-title">Compare All Models</h2>
+      </div>
+      <div class="metrics-table-wrap" id="metrics-table-wrap">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading model metrics...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA ── -->
+  <section class="section cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-bg-orb"></div>
+        <h2>Ready to Retain More Shoppers?</h2>
+        <p>Start predicting shopping customer churn risk in seconds. No sign-up required.</p>
+        <div class="cta-actions">
+          <a href="/predict" class="btn btn-primary btn-large">Make a Prediction</a>
+          <a href="/dashboard" class="btn btn-ghost btn-large">Explore Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Footer ── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="nav-logo">
+            <div class="logo-icon">⚡</div> ChurnGuard <span class="logo-ai">AI</span>
+          </span>
+          <p>ML-powered customer retention intelligence built with Python, Flask & scikit-learn.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <p class="footer-col-title">Product</p>
+            <a href="/predict">Predict</a>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/about">About</a>
+          </div>
+          <div class="footer-col">
+            <p class="footer-col-title">API</p>
+            <a href="/api/health">/api/health</a>
+            <a href="/api/predict">/api/predict</a>
+            <a href="/api/metrics">/api/metrics</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 ChurnGuard AI · Built for End-Term Evaluation · Powered by XGBoost + Flask</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    // Load metrics on homepage
+    async function loadHomeMetrics() {
+      try {
+        const res = await fetch('/api/metrics');
+        const data = await res.json();
+        const best = data.reduce((a, b) => a.f1 > b.f1 ? a : b);
+        document.getElementById('stat-accuracy').textContent = (best.accuracy * 100).toFixed(1) + '%';
+
+        // Build table
+        const wrap = document.getElementById('metrics-table-wrap');
+        const metricKeys = ['accuracy', 'precision', 'recall', 'f1', 'roc_auc'];
+        let html = `<table class="metrics-table"><thead><tr>
+          <th>Model</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1 Score</th><th>ROC-AUC</th>
+        </tr></thead><tbody>`;
+        data.forEach(m => {
+          const isBest = m.name === best.name;
+          html += `<tr class="${isBest ? 'best-row' : ''}">
+            <td><strong>${m.name}</strong>${isBest ? ' <span class="best-badge">★ Best</span>' : ''}</td>
+            ${metricKeys.map(k => `<td>${(m[k] * 100).toFixed(2)}%</td>`).join('')}
+          </tr>`;
+        });
+        html += `</tbody></table>`;
+        wrap.innerHTML = html;
+      } catch (e) {
+        document.getElementById('metrics-table-wrap').innerHTML = '<p class="error-msg">Train the model first to see metrics.</p>';
+      }
+    }
+    loadHomeMetrics();
+  </script>
+</body>
+
+</html>
